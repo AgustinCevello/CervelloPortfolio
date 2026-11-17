@@ -62,12 +62,12 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
 
   return (
     <section id="habilidades" className="scroll-mt-32">
-      <div className="flex flex-col items-center mb-20 text-center">
-        <div className="p-4 rounded-3xl bg-lila-500/15 text-lila-600 dark:text-lila-400 mb-6" aria-hidden="true">
-          <Cpu size={36} />
+      <div className="flex flex-col items-center mb-10 md:mb-16 lg:mb-20 text-center">
+        <div className="p-3 md:p-4 rounded-3xl bg-lila-500/15 text-lila-600 dark:text-lila-400 mb-4 md:mb-6" aria-hidden="true">
+          <Cpu className="w-7 h-7 md:w-9 md:h-9" />
         </div>
-        <h2 className="text-4xl md:text-6xl font-black text-slate-900 dark:text-white mb-6 tracking-tight">{t.title}</h2>
-        <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-lg font-medium">
+        <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-slate-900 dark:text-white mb-4 md:mb-6 tracking-tight text-balance">{t.title}</h2>
+        <p className="text-slate-600 dark:text-slate-400 max-w-2xl text-base md:text-lg font-medium leading-relaxed text-balance">
           {t.description}
         </p>
       </div>
@@ -76,7 +76,7 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
       <div
         role="tablist"
         aria-label="Categorías de habilidades"
-        className="flex flex-row overflow-x-auto hide-scrollbar justify-start md:justify-center gap-2 md:gap-3 mb-16 p-2 liquid-glass w-full md:w-fit max-w-3xl mx-auto rounded-[2rem] border border-lila-500/10"
+        className="grid grid-cols-3 lg:flex lg:flex-row lg:justify-center gap-1 sm:gap-2 lg:gap-3 mb-10 md:mb-16 p-1.5 sm:p-2 liquid-glass w-full lg:w-fit max-w-3xl mx-auto rounded-3xl sm:rounded-[2rem] border border-lila-500/10"
       >
         {SKILLS_DATA.map((cat) => (
           <button
@@ -85,7 +85,7 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
             aria-selected={activeCategory === cat.name}
             aria-controls={`tabpanel-${cat.name}`}
             onClick={() => setActiveCategory(cat.name)}
-            className={`whitespace-nowrap flex-shrink-0 px-5 md:px-8 py-2.5 md:py-3 rounded-[1.5rem] text-[11px] md:text-sm font-black uppercase tracking-widest transition-all duration-300 relative ${
+            className={`lg:whitespace-nowrap min-h-[44px] px-2 sm:px-4 lg:px-8 py-2 sm:py-2.5 md:py-3 rounded-2xl sm:rounded-[1.5rem] text-[10px] leading-tight sm:text-[11px] md:text-sm font-black uppercase tracking-wide sm:tracking-widest transition-all duration-300 relative ${
               activeCategory === cat.name
                 ? 'text-white'
                 : 'text-slate-500 dark:text-slate-500 hover:text-lila-500 hover:bg-white/10 dark:hover:bg-white/5'
@@ -95,7 +95,7 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
             {activeCategory === cat.name && (
               <motion.div
                 layoutId="catTabHighlight"
-                className="absolute inset-0 bg-gradient-to-r from-lila-600 to-violet-700 rounded-[1.5rem] shadow-xl shadow-lila-600/30"
+                className="absolute inset-0 bg-gradient-to-r from-lila-600 to-violet-700 rounded-2xl sm:rounded-[1.5rem] shadow-xl shadow-lila-600/30"
                 transition={{ type: 'spring', bounce: 0.1, duration: 0.6 }}
               />
             )}
@@ -104,7 +104,7 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
       </div>
 
       {/* Grid Container */}
-      <div className="min-h-[400px] flex items-center justify-center">
+      <div className="min-h-[300px] md:min-h-[400px] flex items-start md:items-center justify-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -114,7 +114,7 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-6xl mx-auto px-4"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8 w-full max-w-6xl mx-auto sm:px-4"
           >
             {SKILLS_DATA.find(c => c.name === activeCategory)?.skills.map((skill) => (
               <motion.div
@@ -123,11 +123,11 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
                 whileHover={{ scale: 1.05, y: -8 }}
                 className="relative group"
               >
-                <div className="organic-shape w-full aspect-square liquid-glass flex flex-col items-center justify-center p-8 bg-gradient-to-br from-lila-500/5 via-transparent to-transparent group-hover:from-lila-500/15 group-hover:border-lila-500/40 transition-all duration-700 shadow-xl border border-lila-500/10">
-                  <div className="mb-5 text-lila-600 dark:text-lila-400 group-hover:scale-125 group-hover:rotate-3 transition-transform duration-500" aria-hidden="true">
+                <div className="organic-shape w-full aspect-square liquid-glass flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 bg-gradient-to-br from-lila-500/5 via-transparent to-transparent group-hover:from-lila-500/15 group-hover:border-lila-500/40 transition-all duration-700 shadow-xl border border-lila-500/10">
+                  <div className="mb-3 md:mb-5 text-lila-600 dark:text-lila-400 group-hover:scale-125 group-hover:rotate-3 transition-transform duration-500" aria-hidden="true">
                     {getIcon(skill.name)}
                   </div>
-                  <h4 className="text-base font-black text-slate-900 dark:text-slate-100 text-center tracking-tight mb-4 uppercase">
+                  <h4 className="text-xs sm:text-sm md:text-base font-black text-slate-900 dark:text-slate-100 text-center tracking-tight leading-snug mb-3 md:mb-4 uppercase">
                     {skill.name}
                   </h4>
 

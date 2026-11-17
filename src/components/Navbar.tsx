@@ -93,6 +93,21 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobileMenuOpen(false); };
+    const onResize = () => { if (window.innerWidth >= 1024) setMobileMenuOpen(false); };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (id: string) => {
     clickNavInProgress.current = true;
     setActiveItem(id);
@@ -123,7 +138,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
               key={item.id}
               href={item.href}
               onClick={() => handleNavClick(item.id)}
-              className="relative flex items-center justify-center px-4 py-2 rounded-full no-underline group"
+              className="relative flex items-center justify-center px-4 py-2.5 rounded-full no-underline group"
             >
               <motion.span layout className={`relative z-10 flex items-center justify-center gap-2 font-medium transition-colors duration-200 ${
                 activeItem === item.id ? 'text-white' : 'text-slate-400 hover:text-lila-400'
@@ -167,7 +182,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
             aria-label={`Cambiar idioma a ${language === 'ES' ? 'inglés' : 'español'}`}
             aria-pressed={language === 'EN'}
             onClick={toggleLanguage}
-            className="flex items-center justify-center gap-2 px-3 py-2 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 hover:bg-lila-500/20 hover:text-lila-500 transition-all group"
+            className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 hover:bg-lila-500/20 hover:text-lila-500 transition-all group"
           >
             <Languages size={18} className="group-hover:rotate-12 transition-transform" />
             <span className="text-[11px] font-bold leading-none" aria-hidden="true">{language}</span>
@@ -188,7 +203,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
       </div>
 
       {/* NAVBAR MOBILE - Solo se muestra en móvil */}
-      <div className="lg:hidden fixed top-4 left-4 right-4 z-50 flex items-center justify-between pointer-events-none">
+      <div className="lg:hidden fixed safe-top left-4 right-4 sm:left-6 sm:right-6 z-50 flex items-center justify-between pointer-events-none">
         
         {/* Logo/Botón de menú */}
         <motion.button
@@ -198,7 +213,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
           initial={{ x: -100, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="liquid-glass p-3 rounded-full border border-lila-500/20 shadow-xl pointer-events-auto hover:bg-lila-500/10 transition-all"
+          className="liquid-glass w-11 h-11 flex items-center justify-center rounded-full border border-lila-500/20 shadow-xl pointer-events-auto hover:bg-lila-500/10 transition-all"
         >
           {mobileMenuOpen ? (
             <X size={20} className="text-lila-500" />
@@ -211,16 +226,17 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
         <motion.div
           initial={{ x: 100, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          className="liquid-glass flex items-center gap-2 p-1.5 rounded-full border border-lila-500/20 shadow-xl pointer-events-auto"
+          className="liquid-glass flex items-center gap-1.5 p-1 rounded-full border border-lila-500/20 shadow-xl pointer-events-auto"
         >
           <button
             type="button"
             aria-label={`Cambiar idioma a ${language === 'ES' ? 'inglés' : 'español'}`}
             aria-pressed={language === 'EN'}
             onClick={toggleLanguage}
-            className="p-2 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 hover:bg-lila-500/20 hover:text-lila-500 transition-all"
+            className="h-9 px-3 flex items-center gap-1.5 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 hover:bg-lila-500/20 hover:text-lila-500 transition-all"
           >
             <Languages size={18} />
+            <span className="text-[11px] font-bold leading-none" aria-hidden="true">{language}</span>
           </button>
 
           <div className="w-px h-5 bg-lila-500/20" />
@@ -230,7 +246,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
             aria-label={isDarkMode ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
             aria-pressed={isDarkMode}
             onClick={toggleTheme}
-            className="p-2 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 hover:bg-lila-500/20 hover:text-lila-500 transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 hover:bg-lila-500/20 hover:text-lila-500 transition-colors"
           >
             {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -256,10 +272,13 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="lg:hidden fixed top-0 left-0 bottom-0 w-[280px] bg-white dark:bg-slate-900 shadow-2xl z-50 overflow-y-auto"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menú de navegación"
+              className="lg:hidden fixed top-0 left-0 bottom-0 w-[min(85vw,320px)] bg-white dark:bg-slate-900 shadow-2xl z-50 overflow-y-auto flex flex-col"
             >
               {/* Header del menú */}
-              <div className="p-6 border-b border-lila-500/20">
+              <div className="px-6 pb-6 pt-[max(1.5rem,env(safe-area-inset-top))] border-b border-lila-500/20">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-lila-600 to-violet-700 flex items-center justify-center">
                     <Code size={20} className="text-white" />
@@ -272,7 +291,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
               </div>
 
               {/* Items del menú */}
-              <nav className="p-4">
+              <nav className="p-4 flex-1">
                 {navItems.map((item, index) => (
                   <motion.a
                     key={item.id}
@@ -296,7 +315,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
               </nav>
 
               {/* Footer del menú */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-lila-500/20">
+              <div className="px-6 pt-6 pb-safe border-t border-lila-500/20">
                 <p className="text-xs text-center text-slate-500 dark:text-slate-400">
                   © 2025 Cervello
                 </p>

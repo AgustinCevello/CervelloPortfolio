@@ -41,7 +41,7 @@ const App: React.FC = () => {
             scale: [1, 1.3, 1]
           }}
           transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[-15%] left-[-10%] w-[45vw] h-[45vw] bg-lila-500/10 rounded-full blur-[120px]"
+          className="absolute top-[-15%] left-[-10%] w-[80vw] h-[80vw] md:w-[45vw] md:h-[45vw] bg-lila-500/10 rounded-full blur-[80px] md:blur-[120px]"
         />
         <motion.div 
           animate={{ 
@@ -50,7 +50,7 @@ const App: React.FC = () => {
             scale: [1.2, 1, 1.2]
           }}
           transition={{ duration: 35, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-          className="absolute bottom-[-15%] right-[-10%] w-[40vw] h-[40vw] bg-violet-600/10 rounded-full blur-[150px]"
+          className="absolute bottom-[-15%] right-[-10%] w-[75vw] h-[75vw] md:w-[40vw] md:h-[40vw] bg-violet-600/10 rounded-full blur-[90px] md:blur-[150px]"
         />
         <motion.div 
           animate={{ 
@@ -58,7 +58,7 @@ const App: React.FC = () => {
             opacity: [0.2, 0.4, 0.2]
           }}
           transition={{ duration: 15, repeat: Infinity }}
-          className="absolute top-[40%] right-[10%] w-[20vw] h-[20vw] bg-lila-400/5 rounded-full blur-[100px]"
+          className="hidden md:block absolute top-[40%] right-[10%] w-[20vw] h-[20vw] bg-lila-400/5 rounded-full blur-[100px]"
         />
 
         {/* Technical Grid Divider Lines */}
@@ -78,7 +78,7 @@ const App: React.FC = () => {
         toggleLanguage={toggleLanguage} 
       />
       
-      <main className="container mx-auto px-4 sm:px-6 lg:px-12 space-y-48 py-24 relative z-10">
+      <main className="container mx-auto px-4 sm:px-6 lg:px-12 space-y-24 sm:space-y-32 lg:space-y-48 pt-24 pb-16 sm:pt-28 lg:pt-32 lg:pb-24 relative z-10">
         <Hero t={t.hero} />
         <Experience t={t.experience} />
         
