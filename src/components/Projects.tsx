@@ -31,13 +31,14 @@ const Projects: React.FC<{ t: ProjectsTranslation }> = ({ t }) => {
             className="group liquid-glass rounded-[2rem] lg:rounded-[2.5rem] overflow-hidden flex flex-col h-full border border-lila-500/10 hover:border-lila-500/40 transition-all duration-700 shadow-2xl"
           >
             <div className="relative aspect-[16/9] lg:aspect-auto lg:h-72 overflow-hidden">
-              <img 
-                // Nota: Aquí sigo usando picsum, pero idealmente deberías agregar una propiedad 'image' en tu data también
-                src={`https://picsum.photos/seed/${project.title.split(' ')[0]}/800/450`} 
-                alt={project.title}
+              <img
+                src={project.image}
+                alt={`Captura de ${project.title}`}
+                width="1280"
+                height="720"
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1"
+                className="w-full h-full object-cover object-top transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1"
               />
               <div className="hidden [@media(hover:hover)]:flex absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-500 items-center justify-center p-8 backdrop-blur-[2px]">
                 <motion.a 

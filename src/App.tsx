@@ -83,7 +83,7 @@ const App: React.FC = () => {
         <Experience t={t.experience} />
         
         {/* 2. USAMOS LA NUEVA PROP AQUÍ */}
-        <Projects t={projectsData} />
+        <Projects t={projectsData[language]} />
         
         <Skills t={t.skills} />
         <About t={t.about} />

@@ -3,6 +3,8 @@ export interface Project {
   description: string;
   techs: string[];
   url: string;
+  /** Captura real del sitio, en /public/images/projects */
+  image: string;
 }
 
 export interface ExperienceItem {
