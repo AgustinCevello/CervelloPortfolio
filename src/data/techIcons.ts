@@ -37,7 +37,7 @@ export const TECHS: TechDef[] = [
   { match: /openai|llms?/,          icon: SiOpenai },
   { match: /git/,                   icon: SiGit,            color: '#F05032' },
   { match: /ci\/cd/,                icon: SiGithubactions,  color: '#2088FF' },
-  { match: /figma|ui\/ux/,          icon: SiFigma,          color: '#F24E1E' },
+  { match: /figma|ui\/ux|ux\/ui/,    icon: SiFigma,          color: '#F24E1E' },
   { match: /vercel/,                icon: SiVercel },
   { match: /aws/,                   icon: FaAws,            color: '#FF9900' },
   { match: /html/,                  icon: SiHtml5,          color: '#E34F26' },
@@ -56,4 +56,4 @@ export const findTech = (name: string): TechDef | undefined => {
  * Bordes estrictos para no marcar "digital" como Git o "Nodo" como Node.
  */
 export const INLINE_TECH_PATTERN =
-  /(?<![\w/])(React(?: Native| 19)?|Next\.js|TypeScript|JavaScript|Node(?:\.js)?|Express|PostgreSQL|Prisma|Tailwind(?: CSS)?|Framer Motion|Vite|Jest|WebSockets?|LLMs?|OpenAI|CI\/CD|Git|Figma|Vercel|AWS|PWA)(?![\w/])/g;
+  /(?<![\w/])(React(?: Native| 19)?|Next\.js|TypeScript|JavaScript|Node(?:\.js)?|Express|PostgreSQL|Prisma|Tailwind(?: CSS)?|Framer Motion|Vite|Jest|WebSockets?|LLMs?|OpenAI|CI\/CD|Git|Figma|UX\/UI|Vercel|AWS|PWA)(?![\w/])/g;

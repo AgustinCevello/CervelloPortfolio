@@ -102,7 +102,8 @@ export const TRANSLATIONS = {
     },
     skills: {
       title: 'Stack Tecnológico',
-      description: 'Dominio de herramientas para desarrollo moderno, arquitecturas cloud e integración de inteligencia artificial.'
+      description: 'Dominio de herramientas para desarrollo moderno, arquitecturas cloud e integración de inteligencia artificial.',
+      groups: ['Frontend & Mobile', 'Backend & Cloud', 'IA & Herramientas']
     },
     testimonials: {
       title: 'Testimonios',
@@ -233,7 +234,8 @@ export const TRANSLATIONS = {
     },
     skills: {
       title: 'Tech Stack',
-      description: 'Mastery of tools for modern development, cloud architectures, and artificial intelligence integration.'
+      description: 'Mastery of tools for modern development, cloud architectures, and artificial intelligence integration.',
+      groups: ['Frontend & Mobile', 'Backend & Cloud', 'AI & Modern Tooling']
     },
     testimonials: {
       title: 'Testimonials',

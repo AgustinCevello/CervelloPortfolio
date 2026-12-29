@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SKILLS_DATA } from '../constants';
 import { Cpu } from 'lucide-react';
 import type { SkillsTranslation } from '../types';
-import { TechIcon } from './TechIcon';
+import { TechIcons } from './TechIcon';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -27,8 +27,27 @@ const itemVariants = {
   exit: { opacity: 0, scale: 0.85, y: -12, transition: { duration: 0.15 } }
 };
 
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
   const [activeCategory, setActiveCategory] = useState(SKILLS_DATA[0].name);
+
+  // Flechas izquierda/derecha, Inicio y Fin para moverse entre pestañas (patrón ARIA de tabs)
+  const handleTabKeys = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+    if (!keys.includes(e.key)) return;
+    e.preventDefault();
+    const idx = SKILLS_DATA.findIndex(c => c.name === activeCategory);
+    const last = SKILLS_DATA.length - 1;
+    const next =
+      e.key === 'Home' ? 0 :
+      e.key === 'End' ? last :
+      e.key === 'ArrowRight' ? (idx === last ? 0 : idx + 1) :
+      (idx === 0 ? last : idx - 1);
+    const name = SKILLS_DATA[next].name;
+    setActiveCategory(name);
+    document.getElementById(`tab-${slug(name)}`)?.focus();
+  };
 
   return (
     <section id="habilidades" className="scroll-mt-32">
@@ -45,32 +64,39 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
       {/* Tabs Switcher */}
       <div
         role="tablist"
-        aria-label="Categorías de habilidades"
+        aria-label={t.title}
+        onKeyDown={handleTabKeys}
         className="grid grid-cols-3 lg:flex lg:flex-row lg:justify-center gap-1 sm:gap-2 lg:gap-3 mb-10 md:mb-16 p-1.5 sm:p-2 liquid-glass w-full lg:w-fit max-w-3xl mx-auto rounded-3xl sm:rounded-[2rem] border border-lila-500/10"
       >
-        {SKILLS_DATA.map((cat) => (
-          <button
-            key={cat.name}
-            role="tab"
-            aria-selected={activeCategory === cat.name}
-            aria-controls={`tabpanel-${cat.name}`}
-            onClick={() => setActiveCategory(cat.name)}
-            className={`lg:whitespace-nowrap min-h-[44px] px-2 sm:px-4 lg:px-8 py-2 sm:py-2.5 md:py-3 rounded-2xl sm:rounded-[1.5rem] text-[10px] leading-tight sm:text-[11px] md:text-sm font-black uppercase tracking-wide sm:tracking-widest transition-all duration-300 relative ${
-              activeCategory === cat.name
-                ? 'text-white'
-                : 'text-slate-500 dark:text-slate-500 hover:text-lila-500 hover:bg-white/10 dark:hover:bg-white/5'
-            }`}
-          >
-            <span className="relative z-10">{cat.name}</span>
-            {activeCategory === cat.name && (
-              <motion.div
-                layoutId="catTabHighlight"
-                className="absolute inset-0 bg-gradient-to-r from-lila-600 to-violet-700 rounded-2xl sm:rounded-[1.5rem] shadow-xl shadow-lila-600/30"
-                transition={{ type: 'spring', bounce: 0.1, duration: 0.6 }}
-              />
-            )}
-          </button>
-        ))}
+        {SKILLS_DATA.map((cat, i) => {
+          const selected = activeCategory === cat.name;
+          return (
+            <button
+              key={cat.name}
+              id={`tab-${slug(cat.name)}`}
+              role="tab"
+              type="button"
+              aria-selected={selected}
+              aria-controls={`tabpanel-${slug(cat.name)}`}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => setActiveCategory(cat.name)}
+              className={`lg:whitespace-nowrap min-h-[44px] px-2 sm:px-4 lg:px-8 py-2 sm:py-2.5 md:py-3 rounded-2xl sm:rounded-[1.5rem] text-[10px] leading-tight sm:text-[11px] md:text-sm font-black uppercase tracking-wide sm:tracking-widest transition-all duration-300 relative ${
+                selected
+                  ? 'text-white'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-lila-600 dark:hover:text-lila-400 hover:bg-white/10 dark:hover:bg-white/5'
+              }`}
+            >
+              <span className="relative z-10">{t.groups[i] ?? cat.name}</span>
+              {selected && (
+                <motion.div
+                  layoutId="catTabHighlight"
+                  className="absolute inset-0 bg-gradient-to-r from-lila-600 to-violet-700 rounded-2xl sm:rounded-[1.5rem] shadow-xl shadow-lila-600/30"
+                  transition={{ type: 'spring', bounce: 0.1, duration: 0.6 }}
+                />
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {/* Grid Container */}
@@ -78,8 +104,9 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
-            id={`tabpanel-${activeCategory}`}
+            id={`tabpanel-${slug(activeCategory)}`}
             role="tabpanel"
+            aria-labelledby={`tab-${slug(activeCategory)}`}
             variants={containerVariants}
             initial="hidden"
             animate="visible"
@@ -95,7 +122,7 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
               >
                 <div className="organic-shape w-full aspect-square liquid-glass flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 bg-gradient-to-br from-lila-500/5 via-transparent to-transparent group-hover:from-lila-500/15 group-hover:border-lila-500/40 transition-all duration-700 shadow-xl border border-lila-500/10">
                   <div className="mb-3 md:mb-5 text-lila-600 dark:text-lila-400 group-hover:scale-125 group-hover:rotate-3 transition-transform duration-500" aria-hidden="true">
-                    <TechIcon name={skill.name} size={28} brand={false} />
+                    <TechIcons name={skill.name} size={28} brand={false} />
                   </div>
                   <h4 className="text-xs sm:text-sm md:text-base font-black text-slate-900 dark:text-slate-100 text-center tracking-tight leading-snug mb-3 md:mb-4 uppercase">
                     {skill.name}

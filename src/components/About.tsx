@@ -53,7 +53,7 @@ const About: React.FC<{ t: AboutTranslation }> = ({ t }) => {
               ].map((edu, idx) => (
                 <li key={idx} className="border-l-4 border-lila-500/30 pl-4 md:pl-6 py-1 md:py-2 group/item hover:border-lila-500 transition-all">
                   <p className="font-black text-base md:text-lg leading-snug text-slate-900 dark:text-slate-100 group-hover/item:text-lila-600 transition-colors">{edu.title}</p>
-                  <p className="text-sm font-bold text-slate-500 dark:text-slate-500">{edu.sub}</p>
+                  <p className="text-sm font-bold text-slate-600 dark:text-slate-400">{edu.sub}</p>
                 </li>
               ))}
             </ul>

@@ -68,9 +68,17 @@ body {
 }
 
 .text-gradient {
+  /* Tema claro: tonos oscuros para que el texto se lea sobre fondo claro (≥ 5:1) */
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .text-gradient {
   background: linear-gradient(135deg, #c4b5fd, #8b5cf6);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .text-main {

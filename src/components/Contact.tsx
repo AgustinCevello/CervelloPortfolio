@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Github, Linkedin, MessageCircle, Send, ArrowUpRight } from 'lucide-react';
+import { Send, ArrowUpRight } from 'lucide-react';
+import { SiGmail, SiWhatsapp, SiGithub } from 'react-icons/si';
+import { FaLinkedin } from 'react-icons/fa';
 import type { ContactTranslation } from '../types';
 
 const Contact: React.FC<{ t: ContactTranslation }> = ({ t }) => {
@@ -9,7 +11,7 @@ const Contact: React.FC<{ t: ContactTranslation }> = ({ t }) => {
       name: 'Gmail',
       value: 'aguscervello@gmail.com',
       href: 'mailto:aguscervello@gmail.com',
-      icon: <Mail size={26} />,
+      icon: <SiGmail size={26} />,
       color: 'text-brand-gmail',
       bgColor: 'bg-brand-gmail/10',
       label: t.labels.email
@@ -18,7 +20,7 @@ const Contact: React.FC<{ t: ContactTranslation }> = ({ t }) => {
       name: 'WhatsApp',
       value: '+54 9 11 5465-9113',
       href: 'https://wa.me/5491154659113',
-      icon: <MessageCircle size={26} />,
+      icon: <SiWhatsapp size={26} />,
       color: 'text-brand-whatsapp',
       bgColor: 'bg-brand-whatsapp/10',
       label: t.labels.chat
@@ -27,7 +29,7 @@ const Contact: React.FC<{ t: ContactTranslation }> = ({ t }) => {
       name: 'LinkedIn',
       value: 'Agustín Cervello',
       href: 'https://www.linkedin.com/in/agustin-cervello-b04b37235/',
-      icon: <Linkedin size={26} />,
+      icon: <FaLinkedin size={26} />,
       color: 'text-brand-linkedin',
       bgColor: 'bg-brand-linkedin/10',
       label: t.labels.connect
@@ -36,7 +38,7 @@ const Contact: React.FC<{ t: ContactTranslation }> = ({ t }) => {
       name: 'GitHub',
       value: 'AgustinCevello',
       href: 'https://github.com/AgustinCevello',
-      icon: <Github size={26} />,
+      icon: <SiGithub size={26} />,
       color: 'text-slate-900 dark:text-white',
       bgColor: 'bg-slate-500/10',
       label: t.labels.repos
@@ -60,8 +62,8 @@ const Contact: React.FC<{ t: ContactTranslation }> = ({ t }) => {
           <motion.a
             key={contact.name}
             href={contact.href}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={contact.href.startsWith('http') ? '_blank' : undefined}
+            rel={contact.href.startsWith('http') ? 'noopener noreferrer' : undefined}
             aria-label={`Contactar vía ${contact.name}`}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -74,7 +76,7 @@ const Contact: React.FC<{ t: ContactTranslation }> = ({ t }) => {
               {contact.icon}
             </div>
             <div className="min-w-0 flex-1 sm:flex-none sm:flex sm:flex-col sm:items-center sm:h-full sm:w-full">
-            <h3 className="text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1 sm:mb-2">
+            <h3 className="text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] text-slate-600 dark:text-slate-400 mb-1 sm:mb-2">
               {contact.name}
             </h3>
             <p className="text-sm font-black text-slate-900 dark:text-slate-100 sm:mb-6 break-words sm:px-2 tracking-tight leading-snug">

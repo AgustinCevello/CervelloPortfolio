@@ -1,6 +1,7 @@
 // src/components/TechIcon.tsx
 import React from 'react';
 import { Code } from 'lucide-react';
+import type { IconType } from 'react-icons';
 import { findTech, INLINE_TECH_PATTERN } from '../data/techIcons';
 
 interface TechIconProps {
@@ -24,6 +25,32 @@ export const TechIcon: React.FC<TechIconProps> = ({ name, size = 16, className =
       aria-hidden="true"
       focusable="false"
     />
+  );
+};
+
+/**
+ * Íconos de un nombre compuesto, uno por tecnología: "React 19 / Next.js" → React y Next.js.
+ * Las partes sin ícono propio ("UI", "API") se omiten y los repetidos se muestran una vez.
+ */
+export const TechIcons: React.FC<TechIconProps> = ({ name, size = 16, className = '', brand = true }) => {
+  const seen = new Set<IconType>();
+  const parts = name
+    .split(/\s+\/\s+/)
+    .filter((part) => {
+      const tech = findTech(part);
+      if (!tech || seen.has(tech.icon)) return false;
+      seen.add(tech.icon);
+      return true;
+    });
+
+  if (parts.length < 2) return <TechIcon name={name} size={size} className={className} brand={brand} />;
+
+  return (
+    <span className={`inline-flex items-center gap-2 ${className}`}>
+      {parts.map((part) => (
+        <TechIcon key={part} name={part} size={size} brand={brand} />
+      ))}
+    </span>
   );
 };
 

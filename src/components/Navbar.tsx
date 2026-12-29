@@ -141,7 +141,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
               className="relative flex items-center justify-center px-4 py-2.5 rounded-full no-underline group"
             >
               <motion.span layout className={`relative z-10 flex items-center justify-center gap-2 font-medium transition-colors duration-200 ${
-                activeItem === item.id ? 'text-white' : 'text-slate-400 hover:text-lila-400'
+                activeItem === item.id ? 'text-white' : 'text-slate-600 dark:text-slate-400 hover:text-lila-600 dark:hover:text-lila-400'
               }`}>
                 <motion.span layout className="flex items-center justify-center">{item.icon}</motion.span>
                 {!scrolled && (
@@ -317,7 +317,7 @@ const Navbar: React.FC<NavbarProps> = ({ toggleTheme, isDarkMode, language, togg
               {/* Footer del menú */}
               <div className="px-6 pt-6 pb-safe border-t border-lila-500/20">
                 <p className="text-xs text-center text-slate-500 dark:text-slate-400">
-                  © 2025 Cervello
+                  © {new Date().getFullYear()} Cervello
                 </p>
               </div>
             </motion.div>

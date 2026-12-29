@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Download, ArrowRight } from 'lucide-react';
+import { Mail, Download, ArrowRight } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
+import { FaLinkedin } from 'react-icons/fa';
 import type { HeroTranslation } from '../types';
 
 const Hero: React.FC<{ t: HeroTranslation }> = ({ t }) => {
@@ -90,16 +92,16 @@ const Hero: React.FC<{ t: HeroTranslation }> = ({ t }) => {
         className="flex items-center gap-4 sm:gap-8"
       >
         {[
-          { icon: <Github size={24} />, url: 'https://github.com/AgustinCevello', label: 'Ver perfil de GitHub' },
-          { icon: <Linkedin size={24} />, url: 'https://www.linkedin.com/in/agustin-cervello-b04b37235/', label: 'Ver perfil de LinkedIn' },
+          { icon: <SiGithub size={24} />, url: 'https://github.com/AgustinCevello', label: 'Ver perfil de GitHub' },
+          { icon: <FaLinkedin size={24} />, url: 'https://www.linkedin.com/in/agustin-cervello-b04b37235/', label: 'Ver perfil de LinkedIn' },
           { icon: <Mail size={24} />, url: 'mailto:aguscervello@gmail.com', label: 'Enviar email' }
         ].map((social, i) => (
           <motion.a
             key={i}
             whileHover={{ y: -6, scale: 1.2 }}
             href={social.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={social.url.startsWith('http') ? '_blank' : undefined}
+            rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
             className="p-3.5 md:p-4 rounded-2xl bg-lila-500/10 text-lila-600 dark:text-lila-400 hover:bg-lila-500/20 transition-all border border-lila-500/20 shadow-sm"
             aria-label={social.label}
           >

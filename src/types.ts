@@ -23,6 +23,8 @@ export interface SkillCategory {
 export interface SkillsTranslation {
   title: string;
   description: string;
+  /** Nombres traducidos de las categorías de SKILLS_DATA, en el mismo orden */
+  groups: string[];
 }
 
 export interface ProjectsTranslation {
