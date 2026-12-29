@@ -124,7 +124,11 @@ export const TRANSLATIONS = {
     contact: {
       title: 'Contacto',
       description: '¿Buscas un desarrollador que entienda tanto el código como el negocio? Hablemos.',
-      labels: { email: 'Enviar Email', chat: 'Chat', connect: 'LinkedIn', repos: 'GitHub' }
+      labels: { email: 'Enviar Email', chat: 'Chat', connect: 'LinkedIn', repos: 'GitHub' },
+      writeTo: 'Escríbeme a',
+      copy: 'Copiar',
+      copyEmail: 'Copiar email',
+      copied: '¡Copiado!'
     },
     footer: {
       builtWith: 'Hecho con React y café',
@@ -256,7 +260,11 @@ export const TRANSLATIONS = {
     contact: {
       title: 'Contact',
       description: 'Looking for a developer who understands both code and business? Let\'s talk.',
-      labels: { email: 'Send Email', chat: 'Chat', connect: 'LinkedIn', repos: 'GitHub' }
+      labels: { email: 'Send Email', chat: 'Chat', connect: 'LinkedIn', repos: 'GitHub' },
+      writeTo: 'Write to me at',
+      copy: 'Copy',
+      copyEmail: 'Copy email',
+      copied: 'Copied!'
     },
     footer: {
       builtWith: 'Built with React and coffee',

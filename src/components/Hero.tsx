@@ -109,6 +109,27 @@ const Hero: React.FC<{ t: HeroTranslation }> = ({ t }) => {
           </motion.a>
         ))}
       </motion.div>
+
+      {/* Luz en forma de reloj de arena: tres capas con desenfoque creciente hacia afuera */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.6, duration: 1.4, ease: 'easeOut' }}
+        className="pointer-events-none relative -z-10 w-screen h-[220px] sm:h-[280px] md:h-[360px] lg:h-[420px] -mt-6 md:-mt-28 lg:-mt-36 -mb-10 opacity-90 dark:opacity-100"
+      >
+        <div className="absolute inset-0 animate-hero-glow">
+          <svg className="absolute inset-0 w-full h-full blur-[40px] md:blur-[90px]" viewBox="0 0 400 220" preserveAspectRatio="none">
+            <path fill="#6d4aff" d="M0,0 C120,62 165,96 200,99 C235,96 280,62 400,0 L400,220 C280,158 235,124 200,121 C165,124 120,158 0,220 Z" />
+          </svg>
+          <svg className="absolute inset-0 w-full h-full blur-[14px] sm:blur-[22px] md:blur-[35px]" viewBox="0 0 400 220" preserveAspectRatio="none">
+            <path fill="#a78bfa" d="M0,38 C130,86 170,101 200,102 C230,101 270,86 400,38 L400,182 C270,134 230,119 200,118 C170,119 130,134 0,182 Z" />
+          </svg>
+          <svg className="absolute inset-0 w-full h-full blur-[8px] sm:blur-[14px] md:blur-[24px]" viewBox="0 0 400 220" preserveAspectRatio="none">
+            <path fill="#ede9fe" d="M0,72 C140,100 178,106 200,106 C222,106 260,100 400,72 L400,148 C260,120 222,114 200,114 C178,114 140,120 0,148 Z" />
+          </svg>
+        </div>
+      </motion.div>
     </section>
   );
 };

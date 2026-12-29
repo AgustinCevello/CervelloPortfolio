@@ -77,6 +77,10 @@ export interface ContactTranslation {
     connect: string;
     repos: string;
   };
+  writeTo: string;
+  copy: string;
+  copyEmail: string;
+  copied: string;
 }
 
 export interface TestimonialsTranslation {
