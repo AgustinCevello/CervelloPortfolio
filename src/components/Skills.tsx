@@ -3,38 +3,8 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SKILLS_DATA } from '../constants';
 import { Cpu } from 'lucide-react';
-import {
-  SiReact, SiNextdotjs, SiTypescript, SiTailwindcss,
-  SiNodedotjs, SiPostgresql, SiVercel,
-  SiOpenai, SiGit, SiVite, SiJest, SiFigma,
-  SiJavascript, SiHtml5, SiCss, SiPython,
-  SiSocketdotio
-} from 'react-icons/si';
-import { FaAws } from 'react-icons/fa';
 import type { SkillsTranslation } from '../types';
-
-const getIcon = (name: string) => {
-  const n = name.toLowerCase();
-  if (n.includes('react native'))         return <SiReact size={28} />;
-  if (n.includes('react') || n.includes('next')) return <SiNextdotjs size={28} />;
-  if (n.includes('typescript'))           return <SiTypescript size={28} />;
-  if (n.includes('tailwind'))             return <SiTailwindcss size={28} />;
-  if (n.includes('node'))                 return <SiNodedotjs size={28} />;
-  if (n.includes('postgres') || n.includes('prisma')) return <SiPostgresql size={28} />;
-  if (n.includes('websocket') || n.includes('sse'))   return <SiSocketdotio size={28} />;
-  if (n.includes('vercel'))               return <SiVercel size={28} />;
-  if (n.includes('aws'))                  return <FaAws size={28} />;
-  if (n.includes('openai') || n.includes('llm'))      return <SiOpenai size={28} />;
-  if (n.includes('git'))                  return <SiGit size={28} />;
-  if (n.includes('vite'))                 return <SiVite size={28} />;
-  if (n.includes('jest'))                 return <SiJest size={28} />;
-  if (n.includes('figma'))                return <SiFigma size={28} />;
-  if (n.includes('javascript') || n.includes('js'))   return <SiJavascript size={28} />;
-  if (n.includes('html'))                 return <SiHtml5 size={28} />;
-  if (n.includes('css'))                  return <SiCss size={28} />;
-  if (n.includes('python'))               return <SiPython size={28} />;
-  return <Cpu size={28} />;
-};
+import { TechIcon } from './TechIcon';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -125,7 +95,7 @@ const Skills: React.FC<{ t: SkillsTranslation }> = ({ t }) => {
               >
                 <div className="organic-shape w-full aspect-square liquid-glass flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 bg-gradient-to-br from-lila-500/5 via-transparent to-transparent group-hover:from-lila-500/15 group-hover:border-lila-500/40 transition-all duration-700 shadow-xl border border-lila-500/10">
                   <div className="mb-3 md:mb-5 text-lila-600 dark:text-lila-400 group-hover:scale-125 group-hover:rotate-3 transition-transform duration-500" aria-hidden="true">
-                    {getIcon(skill.name)}
+                    <TechIcon name={skill.name} size={28} brand={false} />
                   </div>
                   <h4 className="text-xs sm:text-sm md:text-base font-black text-slate-900 dark:text-slate-100 text-center tracking-tight leading-snug mb-3 md:mb-4 uppercase">
                     {skill.name}

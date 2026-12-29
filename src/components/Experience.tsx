@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Briefcase } from 'lucide-react';
 import type { ExperienceTranslation, ExperienceItem } from '../types';
+import { TechText } from './TechIcon';
 
 const Experience: React.FC<{ t: ExperienceTranslation }> = ({ t }) => {
   return (
@@ -41,7 +42,7 @@ const Experience: React.FC<{ t: ExperienceTranslation }> = ({ t }) => {
                 {item.desc.map((d: string, i: number) => (
                   <li key={i} className="flex gap-3 md:gap-4">
                     <span className="mt-2 w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-lila-500 shrink-0 shadow-sm shadow-lila-500"></span>
-                    {d}
+                    <TechText text={d} />
                   </li>
                 ))}
               </ul>

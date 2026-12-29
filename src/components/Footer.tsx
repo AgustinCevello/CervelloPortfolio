@@ -1,6 +1,7 @@
 
 import React from 'react';
 import type { FooterTranslation } from '../types';
+import { TechText } from './TechIcon';
 
 const Footer: React.FC<{ t: FooterTranslation }> = ({ t }) => {
   return (
@@ -9,7 +10,7 @@ const Footer: React.FC<{ t: FooterTranslation }> = ({ t }) => {
         <p className="text-slate-500 dark:text-slate-500 text-sm md:text-base font-medium">
           © {new Date().getFullYear()} <span className="text-lila-500 font-bold">Agustín Cervello</span>
           <span className="mx-2 hidden sm:inline-block">·</span>
-          <span className="block sm:inline-block mt-1 sm:mt-0">{t.builtWith}</span>
+          <span className="block sm:inline-block mt-1 sm:mt-0"><TechText text={t.builtWith} /></span>
         </p>
         <p className="mt-3 text-slate-400/80 dark:text-slate-600/80 text-xs italic tracking-wide text-balance max-w-md mx-auto">
           {t.tagline}

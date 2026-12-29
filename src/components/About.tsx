@@ -3,6 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { User, GraduationCap, MapPin } from 'lucide-react';
 import type { AboutTranslation } from '../types';
+import { TechText } from './TechIcon';
 
 const About: React.FC<{ t: AboutTranslation }> = ({ t }) => {
   return (
@@ -23,7 +24,7 @@ const About: React.FC<{ t: AboutTranslation }> = ({ t }) => {
         >
           <p dangerouslySetInnerHTML={{ __html: t.p1 }} />
           <p dangerouslySetInnerHTML={{ __html: t.p2 }} />
-          <p dangerouslySetInnerHTML={{ __html: t.p3 }} />
+          <p><TechText text={t.p3} /></p>
           
           <div className="flex items-start sm:items-center gap-3 text-lila-700 dark:text-lila-400 !mt-8 md:!mt-12 bg-lila-500/10 p-4 md:p-6 rounded-2xl md:rounded-3xl border border-lila-500/20 w-full sm:w-fit shadow-glass text-sm sm:text-base">
             <MapPin size={22} className="animate-bounce shrink-0 mt-0.5 sm:mt-0" />

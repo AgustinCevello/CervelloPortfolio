@@ -3,28 +3,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Code, ArrowUpRight } from 'lucide-react';
 import type { ProjectsTranslation, Project } from '../types';
+import { TechIcon } from './TechIcon';
 
 const Projects: React.FC<{ t: ProjectsTranslation }> = ({ t }) => {
   
-  // Función para obtener el ícono (La mantenemos igual, es solo visual)
-  const getTechIcon = (tech: string) => {
-    const t = tech.toLowerCase();
-    if (t.includes('react')) return <i className="bx bxl-react text-lg" />;
-    if (t.includes('javascript') || t.includes('js')) return <i className="bx bxl-javascript text-lg" />;
-    if (t.includes('typescript')) return <i className="bx bxl-typescript text-lg" />;
-    if (t.includes('html')) return <i className="bx bxl-html5 text-lg" />;
-    if (t.includes('css') || t.includes('tailwind')) return <i className="bx bxl-css3 text-lg" />;
-    if (t.includes('python')) return <i className="bx bxl-python text-lg" />;
-    if (t.includes('node')) return <i className="bx bxl-nodejs text-lg" />;
-    if (t.includes('sql') || t.includes('postgres')) return <i className="bx bxl-postgresql text-lg" />;
-    if (t.includes('git')) return <i className="bx bxl-git text-lg" />;
-    if (t.includes('figma')) return <i className="bx bxl-figma text-lg" />;
-    if (t.includes('next')) return <i className="bx bxl-react text-lg" />;
-    if (t.includes('wordpress')) return <i className="bx bxl-wordpress text-lg" />;
-    if (t.includes('php')) return <i className="bx bxl-php text-lg" />;
-    return <Code size={16} />;
-  };
-
   return (
     <section id="proyectos" className="scroll-mt-32">
       <div className="flex items-center gap-4 md:gap-5 mb-10 md:mb-16 lg:mb-20">
@@ -84,7 +66,7 @@ const Projects: React.FC<{ t: ProjectsTranslation }> = ({ t }) => {
                     key={tech} 
                     className="text-[11px] md:text-xs font-black px-3 py-1.5 md:px-4 md:py-2 rounded-xl bg-lila-500/10 text-lila-600 dark:text-lila-400 border border-lila-500/20 uppercase tracking-tighter flex items-center gap-2"
                   >
-                    {getTechIcon(tech)}
+                    <TechIcon name={tech} size={15} />
                     {tech}
                   </span>
                 ))}
